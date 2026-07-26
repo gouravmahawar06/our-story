@@ -7,8 +7,14 @@
 
 body{
  font-family:Inter,sans-serif;
- background:#F3E4D7;
- color:#3A2E28;
+ background:#09090B;
+ color:white;
+}
+
+@media (pointer: fine) {
+  body, a, button {
+    cursor: none;
+  }
 }
 
 h1{
@@ -20,7 +26,7 @@ h1{
 }
 
 p{
-  color:#7A6A5D;
+  color:#9ca3af;
   font-size:15px;
 }
 
@@ -37,7 +43,7 @@ p{
   background: linear-gradient(
     to right,
     transparent,
-    rgba(255,255,255,0.35),
+    rgba(255,255,255,0.25),
     transparent
   );
   animation: shimmerSweep 2.8s ease-in-out infinite;
@@ -56,4 +62,31 @@ p{
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Themed custom scrollbar for any visible-scroll areas */
+.themed-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #C9A876 transparent;
+}
+.themed-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.themed-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.themed-scrollbar::-webkit-scrollbar-thumb {
+  background: #C9A876;
+  border-radius: 10px;
+}
+
+/* Consistent premium button feedback — add className="petal-btn" to any button */
+.petal-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.petal-btn:active {
+  transform: scale(0.95);
+}
+.petal-btn:hover {
+  box-shadow: 0 8px 24px rgba(183, 127, 143, 0.25);
 }

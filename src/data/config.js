@@ -7,6 +7,8 @@ export const CONFIG = {
 
   song: "/music/song.mp3",
 
+  relationshipStart: "2023-07-27",
+
   memories: [
 {
 image:"/memories/1.jpg.jpeg",

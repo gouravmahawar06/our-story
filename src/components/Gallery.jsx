@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CONFIG } from "../data/config";
+import TiltPhoto from "./TiltPhoto";
+import LazyImage from "./LazyImage";
 
 const TITLES = [
   "The Beginning",
@@ -322,21 +324,20 @@ export default function Gallery({ onFinish }) {
               style={{ backfaceVisibility: "hidden" }}
               className="absolute inset-0 rounded-[24px] bg-[#FBF4E9] border border-[#D9C7A8]/60 overflow-hidden shadow-[0_20px_50px_rgba(90,60,50,0.18)]"
             >
-              <motion.div
-                animate={
-                  revealed
-                    ? { y: -4, boxShadow: "0 20px 40px rgba(90,60,50,.25)" }
-                    : { y: 0, boxShadow: "0 0 0 rgba(0,0,0,0)" }
-                }
-                transition={{ duration: 0.7 }}
-                className="absolute inset-3 rounded-[16px] overflow-hidden border border-[#C9A876]/50"
-                onClick={() => revealed && setFlipped(true)}
-              >
-                <img
-                  src={memory.image}
-                  className="h-full w-full object-cover cursor-pointer"
-                />
-              </motion.div>
+              <TiltPhoto className="absolute inset-3 rounded-[16px] overflow-hidden border border-[#C9A876]/50">
+                <motion.div
+                  animate={
+                    revealed
+                      ? { y: -4, boxShadow: "0 20px 40px rgba(90,60,50,.25)" }
+                      : { y: 0, boxShadow: "0 0 0 rgba(0,0,0,0)" }
+                  }
+                  transition={{ duration: 0.7 }}
+                  className="h-full w-full overflow-hidden"
+                  onClick={() => revealed && setFlipped(true)}
+                >
+                  <LazyImage src={memory.image} className="h-full w-full cursor-pointer" />
+                </motion.div>
+              </TiltPhoto>
 
               {!revealed && (
                 <ScratchLayer theme={theme} onRevealed={() => setRevealed(true)} />
@@ -400,7 +401,7 @@ export default function Gallery({ onFinish }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               onClick={next}
-              className="mt-8 w-full rounded-full bg-gradient-to-r from-[#C98FA0] to-[#B79FBF] py-4 text-white transition-all duration-300 hover:scale-105 active:scale-95"
+              className="petal-btn mt-8 w-full rounded-full bg-gradient-to-r from-[#C98FA0] to-[#B79FBF] py-4 text-white hover:scale-105 active:scale-95"
             >
               Continue →
             </motion.button>

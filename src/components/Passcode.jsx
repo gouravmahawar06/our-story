@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { CONFIG } from "../data/config";
+import { playChime } from "./soundfx";
 
 export default function Passcode({ onUnlock }) {
   const [code, setCode] = useState("");
@@ -10,6 +11,7 @@ export default function Passcode({ onUnlock }) {
     if (newCode.length === 6) {
       if (newCode === CONFIG.passcode) {
         navigator.vibrate?.(80);
+        playChime();
 
         setTimeout(() => {
           onUnlock();
@@ -40,12 +42,7 @@ export default function Passcode({ onUnlock }) {
     setCode(code.slice(0, -1));
   };
 
-  const numbers = [
-    1, 2, 3,
-    4, 5, 6,
-    7, 8, 9,
-    "", 0, "⌫"
-  ];
+  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "⌫"];
 
   return (
     <motion.div
@@ -53,7 +50,7 @@ export default function Passcode({ onUnlock }) {
       animate={{
         opacity: 1,
         scale: 1,
-        x: shake ? [-10, 10, -10, 10, 0] : 0
+        x: shake ? [-10, 10, -10, 10, 0] : 0,
       }}
       transition={{ duration: 0.4 }}
       className="w-full max-w-sm"
@@ -74,7 +71,7 @@ export default function Passcode({ onUnlock }) {
           <motion.div
             key={i}
             animate={{
-              scale: i < code.length ? 1.2 : 1
+              scale: i < code.length ? 1.2 : 1,
             }}
             className={`h-4 w-4 rounded-full border border-[#B79FBF]/40 ${
               i < code.length
